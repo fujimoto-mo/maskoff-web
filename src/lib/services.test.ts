@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SERVICES } from "./services.ts";
+import { ALL_SERVICES, SERVICES } from "./services.ts";
 import manifest from "./images/manifest.json" with { type: "json" };
 
-test("SERVICES: 9 事業、slug は一意の kebab-case、番号は 01〜09 の順", () => {
-  assert.equal(SERVICES.length, 9);
-  const slugs = SERVICES.map((s) => s.slug);
+test("SERVICES: 表示中は 8 事業（TiPLY は非表示）、slug は一意の kebab-case、番号は 01〜08 の順", () => {
+  assert.equal(ALL_SERVICES.length, 9);
+  assert.equal(SERVICES.length, 8);
+  assert.ok(!SERVICES.some((s) => s.slug === "tiply"));
+  const slugs = ALL_SERVICES.map((s) => s.slug);
   assert.equal(new Set(slugs).size, 9);
-  for (const s of SERVICES)
+  for (const s of ALL_SERVICES)
     assert.match(s.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, s.slug);
   SERVICES.forEach((s, i) =>
     assert.equal(s.num, String(i + 1).padStart(2, "0")),
