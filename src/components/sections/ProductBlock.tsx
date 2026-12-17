@@ -18,7 +18,7 @@ const COPY = [
 const rd = (i: number) => ({ "--rd": `${revealDelay(i)}ms` }) as CSSProperties;
 
 /**
- * HOME の PRODUCT（VISION と SERVICE の間）。自社プロダクトの紹介。2026-12-17 から一時的に DotHyphen（左に写真・右に白地パネル）。以下は techMasKLab 版の説明。
+ * HOME の PRODUCT（VISION と SERVICE の間）。自社プロダクトの紹介。2026-12-17 から一時的に DotHyphen（左に写真・右に黒地パネル）。以下は techMasKLab 版の説明。
  * PC は左に画面イメージ・右に文章の 2 カラム、960px 以下は縦積み（画像 → 文章）。文章側は黒地（bg-bg-dark）のパネルで、ロゴ画像を 25% の透過で枠の端まで敷き、文字は白の太字（2026-09-16 承認。灰地に白ロゴだと本文をストロークが横切って読めなかったため）。PC は cover、960px 以下は contain。
  * @example <ProductBlock />
  */
@@ -42,23 +42,23 @@ export default function ProductBlock() {
             />
           </div>
           <div className="relative flex flex-col justify-center self-stretch">
-            {/* 右カラムの背景（DotHyphen 版）: 背景画像が未入稿のため白の仮画像（dothyphen-bg.jpg）を敷く。差し替えは同名ファイルを入れ替えて npm run images。
+            {/* 右カラムの背景（DotHyphen 版）: 背景画像が未入稿のため黒（#0A0A0A = bg-bg-dark）の仮画像（dothyphen-bg.jpg）を敷き、文字は白。差し替えは同名ファイルを入れ替えて npm run images。
                 画像を入れたら文字のコントラストに合わせて opacity と本文の色を調整する。装飾のため alt は空 */}
             <Picture
               src="/images/product/dothyphen-bg.jpg"
               alt=""
               sizes="(max-width: 960px) 100vw, 50vw"
-              className="absolute -inset-x-6 -inset-y-10 block bg-bg max-pc:-inset-x-3 max-pc:-inset-y-8"
+              className="absolute -inset-x-6 -inset-y-10 block bg-bg-dark max-pc:-inset-x-3 max-pc:-inset-y-8"
               imgClassName="size-full object-cover"
             />
             <div className="relative">
               <h3
                 data-reveal="up"
-                className="font-display text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.1] tracking-[-.04em] text-fg"
+                className="font-display text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.1] tracking-[-.04em] text-fg-invert"
               >
                 {TITLE}
               </h3>
-              <div className="mt-6 space-y-2 text-body leading-[2.1] font-bold text-fg whitespace-pre-line">
+              <div className="mt-6 space-y-2 text-body leading-[2.1] font-bold text-fg-invert whitespace-pre-line">
                 {COPY.map((line, i) => (
                   <p key={line} data-reveal="up" style={rd(i + 1)}>
                     {line}
@@ -66,8 +66,9 @@ export default function ProductBlock() {
                 ))}
               </div>
               <div data-reveal="up" style={rd(COPY.length + 1)} className="mt-8">
-                {/* アパレルコンサルティング事業の CASE（DotHyphen）へ。#sv-case は ServiceProduct の見出し id */}
-                <Button href="/service/apparel-consulting/#sv-case" variant="liquid">
+                {/* アパレルコンサルティング事業のページの先頭へ */}
+                {/* 黒地の上では黒ピルが沈むので白の縁取り（ring）を足す（techMasKLab 版と同じ） */}
+                <Button href="/service/apparel-consulting/" variant="liquid" className="ring-1 ring-fg-invert/50">
                   詳しく見る
                 </Button>
               </div>
