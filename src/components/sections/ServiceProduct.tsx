@@ -41,7 +41,8 @@ export default function ServiceProduct({
   const id = `sv-${en.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const poster = video ? MANIFEST[image.src] : undefined; // ポスターの寸法（video の width / height、CLS 対策）。manifest に無ければ Picture 側が投げる
   return (
-    <section aria-labelledby={id} className="wrap section-pad pt-0">
+    // 見出し（#sv-case など）は HOME の PRODUCT からアンカーで飛ばされるので、固定ヘッダーの下に余白付きで止める
+    <section aria-labelledby={id} className="wrap section-pad pt-0 [&_h2]:scroll-mt-[calc(var(--spacing-header-h)+32px)]">
       <SectionHeading en={en} ja={ja} id={id} />
       <div className={cn("mt-[clamp(32px,4vw,48px)] grid gap-gap-cols", story ? "pc:items-start" : "pc:items-center", video ? "pc:grid-cols-[minmax(0,360px)_1fr]" : "pc:grid-cols-[3fr_2fr]")}>
         <div data-reveal="blur" className={cn("overflow-hidden rounded-visual bg-surface [perspective:1200px]", video && "mx-auto w-full max-w-[360px] pc:mx-0")}>

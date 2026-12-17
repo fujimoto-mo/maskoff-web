@@ -30,9 +30,12 @@ export type Service = {
   kvAspect?: string;
   /** /service/[slug]/ のキービジュアルだけの CSS object-position（cover で切れる位置の指定。既定は中央 "50% 50%"）。帯は横長なので、顔や見出しが上寄りの写真は "50% 15%" のように上を残す。HOME・一覧のカードには効かない */
   imagePosition?: string;
+  /** true で一覧（HOME・/service/・サイトマップ）から外す。詳細ページは URL 直打ちで残し noindex にする。番号は表示中の事業で 01 から振り直す */
+  hidden?: boolean;
 };
 
-export const SERVICES: readonly Service[] = [
+/** 非表示の事業も含む全件。詳細ページの生成と service-details の対応表だけが使う */
+export const ALL_SERVICES: readonly Service[] = [
   {
     slug: "tech-education",
     num: "01",
@@ -116,6 +119,8 @@ export const SERVICES: readonly Service[] = [
   {
     slug: "tiply",
     num: "07",
+    // 2026-12-17 クライアント指示で一覧から非表示（飲食店パートナー終了に伴う）。詳細ページは残す
+    hidden: true,
     en: "TiPLY",
     title: "TiPLY事業",
     verb: "もてなす",
@@ -153,3 +158,9 @@ export const SERVICES: readonly Service[] = [
     image: "/images/service/svc-09.jpg",
   },
 ];
+
+/** 表示中の事業。HOME・/service/・サイトマップ・詳細ページの前後回遊が使う。num は表示順で 01 から振り直す */
+export const SERVICES: readonly Service[] = ALL_SERVICES.filter((s) => !s.hidden).map((s, i) => ({
+  ...s,
+  num: String(i + 1).padStart(2, "0"),
+}));

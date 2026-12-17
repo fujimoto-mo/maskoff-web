@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SERVICES } from "../lib/services.ts";
+import { ALL_SERVICES } from "../lib/services.ts";
 import manifest from "../lib/images/manifest.json" with { type: "json" };
 import { SERVICE_DETAILS, getServiceDetail } from "./service-details.ts";
 
-const slugs = SERVICES.map((s) => s.slug);
+const slugs = ALL_SERVICES.map((s) => s.slug);
 /** 承認表（spec 2026-09-17-service-layouts §1）: FAQ を持たない事業 */
 const NO_FAQ = ["recruitment-ads", "cross-border-ec"];
 
-test("service-details: SERVICES の全 slug に詳細があり、余分なキーが無い", () => {
+test("service-details: ALL_SERVICES の全 slug に詳細があり、余分なキーが無い", () => {
   assert.deepEqual(Object.keys(SERVICE_DETAILS).sort(), [...slugs].sort());
   assert.throws(() => getServiceDetail("no-such-slug"));
 });

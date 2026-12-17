@@ -14,14 +14,14 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { getServiceDetail } from "@/content/service-details";
-import { SERVICES } from "@/lib/services";
+import { ALL_SERVICES, SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 
 type Params = { slug: string };
 
 /** 静的エクスポート必須（CLAUDE.md §2-5） */
 export function generateStaticParams(): Params[] {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return ALL_SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -30,9 +30,10 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const s = SERVICES.find((x) => x.slug === slug);
+  const s = ALL_SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
   return {
+    ...(s.hidden && { robots: { index: false, follow: false } }), // 一覧から外した事業は検索にも出さない
     title: s.title,
     description: s.lead.replace(/\n/g, " "), // lead の \n は表示用の改行。meta では 1 行にする
     alternates: { canonical: `/service/${slug}/` },
@@ -49,12 +50,13 @@ export default async function ServiceDetailPage({
   params: Promise<Params>;
 }) {
   const { slug } = await params;
-  const idx = SERVICES.findIndex((x) => x.slug === slug);
-  if (idx < 0) notFound();
-  const s = SERVICES[idx];
+  const s = ALL_SERVICES.find((x) => x.slug === slug);
+  if (!s) notFound();
   const d = getServiceDetail(s.slug);
-  const prev = SERVICES[(idx + SERVICES.length - 1) % SERVICES.length];
-  const next = SERVICES[(idx + 1) % SERVICES.length];
+  // 前後回遊は表示中の事業だけ。非表示の事業（idx = -1）からは先頭・末尾へつなぐ
+  const idx = SERVICES.findIndex((x) => x.slug === slug);
+  const prev = idx < 0 ? SERVICES[SERVICES.length - 1] : SERVICES[(idx + SERVICES.length - 1) % SERVICES.length];
+  const next = idx < 0 ? SERVICES[0] : SERVICES[(idx + 1) % SERVICES.length];
   return (
     <>
       <JsonLd
