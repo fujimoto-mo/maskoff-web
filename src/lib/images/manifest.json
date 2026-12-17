@@ -221,6 +221,18 @@
     "avif": "/images/optimized/partners/p04.avif",
     "webp": "/images/optimized/partners/p04.webp"
   },
+  "/images/product/dothyphen-bg.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "avif": "/images/optimized/product/dothyphen-bg.avif",
+    "webp": "/images/optimized/product/dothyphen-bg.webp"
+  },
+  "/images/product/dothyphen.jpg": {
+    "width": 1567,
+    "height": 1045,
+    "avif": "/images/optimized/product/dothyphen.avif",
+    "webp": "/images/optimized/product/dothyphen.webp"
+  },
   "/images/product/techmasklab-logo.jpg": {
     "width": 588,
     "height": 504,
