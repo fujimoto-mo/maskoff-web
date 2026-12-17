@@ -19,14 +19,14 @@ export default function PartnerGrid({ partners = PARTNERS }: { partners?: readon
           <br className="max-sp:hidden" />
           自社で事業を動かして得た知見を、提携先や支援先の成長にも還元していきます。
         </p>
-        <ul id="partner-track" className="grid grid-cols-4 gap-gap-card max-pc:grid-cols-2 max-sp:carousel">
+        <ul id="partner-track" className="grid grid-cols-3 gap-gap-card max-pc:grid-cols-2 max-sp:carousel">
           {partners.map((p, i) => (
             <li key={p.id} className="group" data-reveal="up" style={{ "--rd": `${revealDelay(i)}ms` } as CSSProperties}>
               <div className="relative mb-4 aspect-[21/13] overflow-hidden rounded-card bg-surface">
                 <Picture
                   src={p.image}
                   alt=""
-                  sizes="(max-width: 600px) 80vw, (max-width: 960px) 50vw, 25vw"
+                  sizes="(max-width: 600px) 80vw, (max-width: 960px) 50vw, 34vw"
                   className="block size-full"
                   imgClassName="size-full object-cover transition-transform duration-[600ms] ease-out-quart group-hover:scale-[1.07]"
                 />
