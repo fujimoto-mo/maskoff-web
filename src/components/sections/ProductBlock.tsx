@@ -42,7 +42,7 @@ export default function ProductBlock() {
             />
           </div>
           <div className="relative flex flex-col justify-center self-stretch">
-            {/* 右カラムの背景（DotHyphen 版）: 背景画像が未入稿のため黒（#0A0A0A = bg-bg-dark）の仮画像（dothyphen-bg.jpg）を敷き、文字は白。差し替えは同名ファイルを入れ替えて npm run images。
+            {/* 右カラムの背景（DotHyphen 版）: 背景画像が未入稿のためチャコール（#313131、2026-12-17 指定）で塗った仮画像（dothyphen-bg.jpg）を敷き、文字は白（コントラスト比 約 12.6:1）。色は画像側に持たせ、CSS は読み込み前の下地の bg-bg-dark のまま（トークン外の色を CSS に書かない）。差し替えは同名ファイルを入れ替えて npm run images。
                 画像を入れたら文字のコントラストに合わせて opacity と本文の色を調整する。装飾のため alt は空 */}
             <Picture
               src="/images/product/dothyphen-bg.jpg"
