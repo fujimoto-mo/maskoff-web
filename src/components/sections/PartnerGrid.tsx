@@ -15,7 +15,7 @@ export default function PartnerGrid({ partners = PARTNERS }: { partners?: readon
       <div className="wrap">
         <SectionHeading en="PARTNERS" ja="MasKOFFが支援する活動" id="partners-title" />
         <p className="-mt-2 mb-11 text-body text-fg-body max-sp:text-body-sp">
-          マーケティング・飲食店向けサービス・ECまで、領域を越えて事業とパートナーシップを広げています。
+          マーケティング・ECまで、領域を越えて事業とパートナーシップを広げています。
           <br className="max-sp:hidden" />
           自社で事業を動かして得た知見を、提携先や支援先の成長にも還元していきます。
         </p>
