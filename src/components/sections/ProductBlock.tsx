@@ -66,9 +66,9 @@ export default function ProductBlock() {
                 ))}
               </div>
               <div data-reveal="up" style={rd(COPY.length + 1)} className="mt-8">
-                {/* アパレルコンサルティング事業の CASE（DotHyphen）へ。#sv-case は ServiceProduct の見出し id */}
+                {/* アパレルコンサルティング事業のページの先頭へ */}
                 {/* 黒地の上では黒ピルが沈むので白の縁取り（ring）を足す（techMasKLab 版と同じ） */}
-                <Button href="/service/apparel-consulting/#sv-case" variant="liquid" className="ring-1 ring-fg-invert/50">
+                <Button href="/service/apparel-consulting/" variant="liquid" className="ring-1 ring-fg-invert/50">
                   詳しく見る
                 </Button>
               </div>
