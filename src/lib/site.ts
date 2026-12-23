@@ -25,7 +25,14 @@ export const NAV = [
   { href: "/#news", label: "NEWS", ja: "ニュース" }, // HOME の NEWS セクションへスムーズスクロール
   { href: "/#notice", label: "NOTICE", ja: "お知らせ" }, // HOME の NOTICE 列へスムーズスクロール
   { href: "/contact/", label: "CONTACT", ja: "お問い合わせ" },
+  { href: "https://maskoff.s334.xrea.com/", label: "ブログ", ja: "ブログ" }, // 外部のブログ（別タブで開く）
 ] as const;
+
+/** 外部 URL（http/https）か。ナビの外部リンクは別タブ + rel="noopener noreferrer" で開く */
+export const isExternal = (href: string) => /^https?:\/\//.test(href);
+/** 外部リンクなら <a> に足す属性 */
+export const externalProps = (href: string) =>
+  isExternal(href) ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 
 export const SUB_NAV = [
   { href: "/notice/", label: "お知らせ" },
