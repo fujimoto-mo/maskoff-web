@@ -2,7 +2,7 @@ import Link from "next/link";
 import Picture from "@/components/ui/Picture";
 import MobileNav from "@/components/layout/MobileNav";
 import Button from "@/components/ui/Button";
-import { NAV, SITE } from "@/lib/site";
+import { NAV, SITE, externalProps } from "@/lib/site";
 
 /** 全ページ共通ヘッダー。ナビはサイト共通（HOME 内アンカーではない）。 */
 export default function Header() {
@@ -12,9 +12,9 @@ export default function Header() {
         <Picture src="/images/logo-mark.png" alt="" sizes="28px" priority className="block size-7 flex-none overflow-hidden rounded-[22%]" imgClassName="block size-full object-cover" />
         MasKOFF
       </Link>
-      <nav aria-label="メイン" className="ml-auto flex items-center gap-[22px] max-nav:hidden">
+      <nav aria-label="メイン" className="ml-auto flex items-center gap-[22px] max-nav:hidden max-pc:gap-4">
         {NAV.map((n) => (
-          <Link key={n.href} href={n.href} className="nav-roll text-nav text-fg">
+          <Link key={n.href} href={n.href} {...externalProps(n.href)} className="nav-roll text-nav text-fg">
             <span className="rl-t">{n.label}</span>
             {/* ロール後の文字。::after の生成コンテンツだとアクセシブルネームが二重になるため実 DOM で重ねる */}
             <span className="rl-b" aria-hidden>
