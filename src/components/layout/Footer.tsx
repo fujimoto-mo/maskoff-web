@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV, SUB_NAV, SITE } from "@/lib/site";
+import { NAV, SUB_NAV, SITE, externalProps } from "@/lib/site";
 
 /** dipsy 同様の最小フッター。SP は追従バッジ分の下余白を取る */
 export default function Footer() {
@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
         <nav aria-label="フッター" className="flex flex-wrap gap-x-5 gap-y-2 max-sp:grid max-sp:grid-cols-2">
           {links.map((n) => (
-            <Link key={n.href} href={n.href} className="transition-colors hover:text-fg">
+            <Link key={n.href} href={n.href} {...externalProps(n.href)} className="transition-colors hover:text-fg">
               {n.label}
             </Link>
           ))}

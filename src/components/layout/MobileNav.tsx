@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { NAV, SUB_NAV } from "@/lib/site";
+import { NAV, SUB_NAV, externalProps, isExternal } from "@/lib/site";
 
 /** ≤720px のハンバーガー + 全画面オーバーレイ。Header から呼ぶ。 */
 export default function MobileNav() {
@@ -104,9 +104,15 @@ export default function MobileNav() {
               key={n.href}
               ref={i === 0 ? firstLink : undefined}
               href={n.href}
+              {...externalProps(n.href)}
               onClick={(e) => {
                 // 修飾キー・中クリックはブラウザ標準の動作（新規タブ等）に委ね、横取りしない
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                // 外部リンク（ブログ）は別タブで開くだけ。メニューは閉じる（router.push は使わない）
+                if (isExternal(n.href)) {
+                  setOpen(false);
+                  return;
+                }
                 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
                   setOpen(false);
                   return;
